@@ -3,286 +3,275 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FoodHub - Digital Menu & Ordering</title>
+  <title>FoodHub | Fresh Veg Kitchen</title>
 
-  <!-- Fonts & icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- ========== HEADER ========== -->
   <header class="header">
     <div class="container">
       <div class="brand">
         <div class="brand__logo"><i class="fa-solid fa-utensils"></i></div>
         <div class="brand__text">
           <h1 class="brand__name">FoodHub</h1>
-          <p class="brand__tagline">Pure Veg Digital Menu &amp; Ordering</p>
+          <p class="brand__tagline">100% Vegetarian • Made Fresh to Order</p>
         </div>
       </div>
 
       <div class="search">
         <i class="fa-solid fa-magnifying-glass search__icon"></i>
-        <input type="text" id="searchInput" class="search__input" placeholder="Search dishes..." />
+        <input type="text" id="searchInput" class="search__input" placeholder="Search paneer, dosa, chai..." />
       </div>
     </div>
   </header>
 
   <main class="container">
-
-    <!-- ========== TABS ========== -->
     <nav class="tabs" id="tabs">
       <button class="tabs__btn tabs__btn--active" data-tab="menu">Menu</button>
       <button class="tabs__btn" data-tab="orders">My Orders (<span id="ordersCount">0</span>)</button>
     </nav>
 
-    <!-- ========== MENU VIEW ========== -->
     <section id="menuView" class="view view--active">
-
       <div class="filters" id="filters">
-  <button class="filters__btn filters__btn--active" data-category="all">All</button>
-  <button class="filters__btn" data-category="appetizers">Starters</button>
-  <button class="filters__btn" data-category="main-course">Main Course</button>
-  <button class="filters__btn" data-category="desserts">Mithai &amp; Desserts</button>
-  <button class="filters__btn" data-category="beverages">Beverages</button>
-  <button class="filters__btn" data-category="specials">Specials</button>
-</div>
+        <button class="filters__btn filters__btn--active" data-category="all">All Items</button>
+        <button class="filters__btn" data-category="appetizers">Starters</button>
+        <button class="filters__btn" data-category="main-course">Mains</button>
+        <button class="filters__btn" data-category="desserts">Sweets</button>
+        <button class="filters__btn" data-category="beverages">Drinks</button>
+        <button class="filters__btn" data-category="specials">Chef's Specials</button>
+      </div>
 
       <div class="grid" id="foodGrid">
 
-  <article class="card" data-id="1" data-name="Paneer Tikka" data-price="249" data-category="appetizers">
-    <div class="card__img">
-      <img src="images/paneer-tikka.jpg" alt="Paneer Tikka" />
-      <span class="badge badge--popular">Popular</span>
-      <div class="card__tags">
-        <span class="tag tag--veg"><i class="fa-solid fa-leaf"></i> Veg</span>
+        <article class="card" data-id="1" data-name="Paneer Tikka" data-price="249" data-category="appetizers">
+          <div class="card__img">
+            <img src="images/paneer-tikka.jpg" alt="Paneer Tikka" loading="lazy" />
+            <span class="badge badge--popular">Bestseller</span>
+            <div class="card__tags">
+              <span class="tag tag--veg"><i class="fa-solid fa-leaf"></i> Veg</span>
+            </div>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Paneer Tikka</h3>
+            <p class="card__desc">Chargrilled cottage cheese cubes marinated in hung curd &amp; spices, with mint chutney.</p>
+            <p class="card__price">₹249</p>
+            <button class="btn btn--add"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+        </article>
+
+        <article class="card" data-id="2" data-name="Punjabi Samosa" data-price="79" data-category="appetizers">
+          <div class="card__img">
+            <img src="images/samosa.jpg" alt="Punjabi Samosa" loading="lazy" />
+            <div class="card__tags">
+              <span class="tag tag--veg"><i class="fa-solid fa-leaf"></i> Veg</span>
+            </div>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Punjabi Samosa (2 pcs)</h3>
+            <p class="card__desc">Flaky, golden pastry filled with spiced potatoes &amp; green peas. Served with imli chutney.</p>
+            <p class="card__price">₹79</p>
+            <button class="btn btn--add"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+        </article>
+
+        <article class="card" data-id="3" data-name="Pav Bhaji" data-price="179" data-category="appetizers">
+          <div class="card__img">
+            <img src="images/pav-bhaji.jpg" alt="Pav Bhaji" loading="lazy" />
+            <span class="badge badge--popular">Bestseller</span>
+            <div class="card__tags">
+              <span class="tag tag--veg"><i class="fa-solid fa-leaf"></i> Veg</span>
+            </div>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Mumbai Pav Bhaji</h3>
+            <p class="card__desc">Spiced mashed vegetable bhaji topped with Amul butter, served with 2 toasted butter pavs.</p>
+            <p class="card__price">₹179</p>
+            <button class="btn btn--add"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+        </article>
+
+        <article class="card" data-id="4" data-name="Paneer Butter Masala" data-price="279" data-category="main-course">
+          <div class="card__img">
+            <img src="images/paneer-butter-masala.jpg" alt="Paneer Butter Masala" loading="lazy" />
+            <span class="badge badge--popular">Bestseller</span>
+            <div class="card__tags">
+              <span class="tag tag--veg"><i class="fa-solid fa-leaf"></i> Veg</span>
+            </div>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Paneer Butter Masala</h3>
+            <p class="card__desc">Soft malai paneer simmered in a rich tomato-cashew gravy finished with kasuri methi.</p>
+            <p class="card__price">₹279</p>
+            <button class="btn btn--add"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+        </article>
+
+        <article class="card" data-id="5" data-name="Dal Makhani" data-price="229" data-category="main-course">
+          <div class="card__img">
+            <img src="images/dal-makhani.jpg" alt="Dal Makhani" loading="lazy" />
+            <span class="badge badge--popular">Bestseller</span>
+            <div class="card__tags">
+              <span class="tag tag--veg"><i class="fa-solid fa-leaf"></i> Veg</span>
+            </div>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Dal Makhani</h3>
+            <p class="card__desc">Whole black urad lentils slow-simmered overnight with white butter and fresh cream.</p>
+            <p class="card__price">₹229</p>
+            <button class="btn btn--add"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+        </article>
+
+        <article class="card" data-id="6" data-name="Chole Bhature" data-price="159" data-category="main-course">
+          <div class="card__img">
+            <img src="images/chole-bhature.jpg" alt="Chole Bhature" loading="lazy" />
+            <div class="card__tags">
+              <span class="tag tag--veg"><i class="fa-solid fa-leaf"></i> Veg</span>
+              <span class="tag tag--spicy"><i class="fa-solid fa-pepper-hot"></i> Spicy</span>
+            </div>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Chole Bhature</h3>
+            <p class="card__desc">Pindi-style spiced chickpeas paired with 2 hot puffed bhature, pickled onions &amp; green chilli.</p>
+            <p class="card__price">₹159</p>
+            <button class="btn btn--add"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+        </article>
+
+        <article class="card" data-id="7" data-name="Veg Dum Biryani" data-price="249" data-category="main-course">
+          <div class="card__img">
+            <img src="images/veg-biryani.jpg" alt="Veg Dum Biryani" loading="lazy" />
+            <span class="badge badge--popular">Bestseller</span>
+            <div class="card__tags">
+              <span class="tag tag--veg"><i class="fa-solid fa-leaf"></i> Veg</span>
+              <span class="tag tag--spicy"><i class="fa-solid fa-pepper-hot"></i> Spicy</span>
+            </div>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Veg Dum Biryani</h3>
+            <p class="card__desc">Long-grain basmati rice sealed and slow-cooked with seasonal veggies, saffron &amp; boondi raita.</p>
+            <p class="card__price">₹249</p>
+            <button class="btn btn--add"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+        </article>
+
+        <article class="card" data-id="8" data-name="Masala Dosa" data-price="139" data-category="specials">
+          <div class="card__img">
+            <img src="images/masala-dosa.jpg" alt="Masala Dosa" loading="lazy" />
+            <span class="badge badge--popular">Bestseller</span>
+            <div class="card__tags">
+              <span class="tag tag--veg"><i class="fa-solid fa-leaf"></i> Veg</span>
+            </div>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Crisp Masala Dosa</h3>
+            <p class="card__desc">Golden fermented rice-lentil crepe stuffed with tempered potato masala, sambar &amp; coconut chutney.</p>
+            <p class="card__price">₹139</p>
+            <button class="btn btn--add"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+        </article>
+
+        <article class="card" data-id="9" data-name="Gulab Jamun" data-price="99" data-category="desserts">
+          <div class="card__img">
+            <img src="images/gulab-jamun.jpg" alt="Gulab Jamun" loading="lazy" />
+            <span class="badge badge--popular">Bestseller</span>
+            <div class="card__tags">
+              <span class="tag tag--veg"><i class="fa-solid fa-leaf"></i> Veg</span>
+            </div>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Warm Gulab Jamun (2 pcs)</h3>
+            <p class="card__desc">Melt-in-mouth khoya dumplings soaked in light cardamom and rosewater sugar syrup.</p>
+            <p class="card__price">₹99</p>
+            <button class="btn btn--add"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+        </article>
+
+        <article class="card" data-id="10" data-name="Rasmalai" data-price="129" data-category="desserts">
+          <div class="card__img">
+            <img src="images/rasmalai.jpg" alt="Rasmalai" loading="lazy" />
+            <div class="card__tags">
+              <span class="tag tag--veg"><i class="fa-solid fa-leaf"></i> Veg</span>
+            </div>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Kesar Rasmalai (2 pcs)</h3>
+            <p class="card__desc">Soft chhena patties soaked in chilled saffron-cardamom milk, garnished with slivered pistachios.</p>
+            <p class="card__price">₹129</p>
+            <button class="btn btn--add"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+        </article>
+
+        <article class="card" data-id="11" data-name="Mango Lassi" data-price="99" data-category="beverages">
+          <div class="card__img">
+            <img src="images/mango-lassi.jpg" alt="Mango Lassi" loading="lazy" />
+            <div class="card__tags">
+              <span class="tag tag--veg"><i class="fa-solid fa-leaf"></i> Veg</span>
+            </div>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Alphonso Mango Lassi</h3>
+            <p class="card__desc">Thick, creamy churned yogurt blended with Ratnagiri Alphonso mango pulp.</p>
+            <p class="card__price">₹99</p>
+            <button class="btn btn--add"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+        </article>
+
+        <article class="card" data-id="12" data-name="Masala Chai" data-price="49" data-category="beverages">
+          <div class="card__img">
+            <img src="images/masala-chai.jpg" alt="Masala Chai" loading="lazy" />
+            <div class="card__tags">
+              <span class="tag tag--veg"><i class="fa-solid fa-leaf"></i> Veg</span>
+            </div>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Adrak Elaichi Chai</h3>
+            <p class="card__desc">Strong Assam leaf tea boiled with fresh crushed ginger, green cardamom &amp; full-cream milk.</p>
+            <p class="card__price">₹49</p>
+            <button class="btn btn--add"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+        </article>
+
       </div>
-    </div>
-    <div class="card__body">
-      <h3 class="card__title">Paneer Tikka</h3>
-      <p class="card__desc">Smoky tandoor-grilled paneer cubes marinated in spiced curd, served with mint chutney</p>
-      <p class="card__price">₹249</p>
-      <button class="btn btn--add"><i class="fa-solid fa-plus"></i> Add to Cart</button>
-    </div>
-  </article>
 
-  <article class="card" data-id="2" data-name="Punjabi Samosa" data-price="79" data-category="appetizers">
-    <div class="card__img">
-      <img src="images/samosa.jpg" alt="Punjabi Samosa" />
-      <div class="card__tags">
-        <span class="tag tag--veg"><i class="fa-solid fa-leaf"></i> Veg</span>
-      </div>
-    </div>
-    <div class="card__body">
-      <h3 class="card__title">Punjabi Samosa</h3>
-      <p class="card__desc">Crispy pastry stuffed with spiced potatoes and peas, served with tamarind chutney</p>
-      <p class="card__price">₹79</p>
-      <button class="btn btn--add"><i class="fa-solid fa-plus"></i> Add to Cart</button>
-    </div>
-  </article>
-
-  <article class="card" data-id="3" data-name="Pav Bhaji" data-price="179" data-category="appetizers">
-  <div class="card__img">
-    <img src="" alt="Pav Bhaji" />
-    <span class="badge badge--popular">Popular</span>
-    <div class="card__tags">
-      <span class="tag tag--veg"><i class="fa-solid fa-leaf"></i> Veg</span>
-    </div>
-  </div>
-  <div class="card__body">
-    <h3 class="card__title">Pav Bhaji</h3>
-    <p class="card__desc">Buttery mashed vegetable curry served with toasted pav, onions and lemon</p>
-    <p class="card__price">₹179</p>
-    <button class="btn btn--add"><i class="fa-solid fa-plus"></i> Add to Cart</button>
-  </div>
-</article>
-
-  <article class="card" data-id="4" data-name="Paneer Butter Masala" data-price="279" data-category="main-course">
-    <div class="card__img">
-      <img src="images/paneer-butter-masala.jpg" alt="Paneer Butter Masala" />
-      <span class="badge badge--popular">Popular</span>
-      <div class="card__tags">
-        <span class="tag tag--veg"><i class="fa-solid fa-leaf"></i> Veg</span>
-      </div>
-    </div>
-    <div class="card__body">
-      <h3 class="card__title">Paneer Butter Masala</h3>
-      <p class="card__desc">Soft paneer in a rich, creamy tomato and butter gravy with a hint of kasuri methi</p>
-      <p class="card__price">₹279</p>
-      <button class="btn btn--add"><i class="fa-solid fa-plus"></i> Add to Cart</button>
-    </div>
-  </article>
-
-  <article class="card" data-id="5" data-name="Dal Makhani" data-price="229" data-category="main-course">
-    <div class="card__img">
-      <img src="images/dal-makhani.jpg" alt="Dal Makhani" />
-      <span class="badge badge--popular">Popular</span>
-      <div class="card__tags">
-        <span class="tag tag--veg"><i class="fa-solid fa-leaf"></i> Veg</span>
-      </div>
-    </div>
-    <div class="card__body">
-      <h3 class="card__title">Dal Makhani</h3>
-      <p class="card__desc">Black lentils and kidney beans slow-cooked overnight with butter and cream</p>
-      <p class="card__price">₹229</p>
-      <button class="btn btn--add"><i class="fa-solid fa-plus"></i> Add to Cart</button>
-    </div>
-  </article>
-
-  <article class="card" data-id="6" data-name="Chole Bhature" data-price="159" data-category="main-course">
-    <div class="card__img">
-      <img src="images/chole-bhature.jpg" alt="Chole Bhature" />
-      <div class="card__tags">
-        <span class="tag tag--veg"><i class="fa-solid fa-leaf"></i> Veg</span>
-        <span class="tag tag--spicy"><i class="fa-solid fa-pepper-hot"></i> Spicy</span>
-      </div>
-    </div>
-    <div class="card__body">
-      <h3 class="card__title">Chole Bhature</h3>
-      <p class="card__desc">Spicy Punjabi chickpea curry with two fluffy fried bhature, pickle and onions</p>
-      <p class="card__price">₹159</p>
-      <button class="btn btn--add"><i class="fa-solid fa-plus"></i> Add to Cart</button>
-    </div>
-  </article>
-
-  <article class="card" data-id="7" data-name="Veg Dum Biryani" data-price="249" data-category="main-course">
-    <div class="card__img">
-      <img src="images/veg-biryani.jpg" alt="Veg Dum Biryani" />
-      <span class="badge badge--popular">Popular</span>
-      <div class="card__tags">
-        <span class="tag tag--veg"><i class="fa-solid fa-leaf"></i> Veg</span>
-        <span class="tag tag--spicy"><i class="fa-solid fa-pepper-hot"></i> Spicy</span>
-      </div>
-    </div>
-    <div class="card__body">
-      <h3 class="card__title">Veg Dum Biryani</h3>
-      <p class="card__desc">Fragrant basmati rice layered with vegetables, saffron and whole spices, served with raita</p>
-      <p class="card__price">₹249</p>
-      <button class="btn btn--add"><i class="fa-solid fa-plus"></i> Add to Cart</button>
-    </div>
-  </article>
-
-  <article class="card" data-id="8" data-name="Masala Dosa" data-price="139" data-category="specials">
-    <div class="card__img">
-      <img src="images/masala-dosa.jpg" alt="Masala Dosa" />
-      <span class="badge badge--popular">Popular</span>
-      <div class="card__tags">
-        <span class="tag tag--veg"><i class="fa-solid fa-leaf"></i> Veg</span>
-      </div>
-    </div>
-    <div class="card__body">
-      <h3 class="card__title">Masala Dosa</h3>
-      <p class="card__desc">Crispy rice crepe filled with spiced potato, served with sambar and coconut chutney</p>
-      <p class="card__price">₹139</p>
-      <button class="btn btn--add"><i class="fa-solid fa-plus"></i> Add to Cart</button>
-    </div>
-  </article>
-
-  <article class="card" data-id="9" data-name="Gulab Jamun" data-price="99" data-category="desserts">
-    <div class="card__img">
-      <img src="images/gulab-jamun.jpg" alt="Gulab Jamun" />
-      <span class="badge badge--popular">Popular</span>
-      <div class="card__tags">
-        <span class="tag tag--veg"><i class="fa-solid fa-leaf"></i> Veg</span>
-      </div>
-    </div>
-    <div class="card__body">
-      <h3 class="card__title">Gulab Jamun</h3>
-      <p class="card__desc">Soft khoya dumplings soaked in warm cardamom and rose sugar syrup (2 pcs)</p>
-      <p class="card__price">₹99</p>
-      <button class="btn btn--add"><i class="fa-solid fa-plus"></i> Add to Cart</button>
-    </div>
-  </article>
-
-  <article class="card" data-id="10" data-name="Rasmalai" data-price="129" data-category="desserts">
-    <div class="card__img">
-      <img src="images/rasmalai.jpg" alt="Rasmalai" />
-      <div class="card__tags">
-        <span class="tag tag--veg"><i class="fa-solid fa-leaf"></i> Veg</span>
-      </div>
-    </div>
-    <div class="card__body">
-      <h3 class="card__title">Rasmalai</h3>
-      <p class="card__desc">Spongy paneer discs in chilled saffron milk, topped with pistachios (2 pcs)</p>
-      <p class="card__price">₹129</p>
-      <button class="btn btn--add"><i class="fa-solid fa-plus"></i> Add to Cart</button>
-    </div>
-  </article>
-
-  <article class="card" data-id="11" data-name="Mango Lassi" data-price="99" data-category="beverages">
-    <div class="card__img">
-      <img src="images/mango-lassi.jpg" alt="Mango Lassi" />
-      <div class="card__tags">
-        <span class="tag tag--veg"><i class="fa-solid fa-leaf"></i> Veg</span>
-      </div>
-    </div>
-    <div class="card__body">
-      <h3 class="card__title">Mango Lassi</h3>
-      <p class="card__desc">Thick, chilled yogurt drink blended with sweet Alphonso mango pulp</p>
-      <p class="card__price">₹99</p>
-      <button class="btn btn--add"><i class="fa-solid fa-plus"></i> Add to Cart</button>
-    </div>
-  </article>
-
-  <article class="card" data-id="12" data-name="Masala Chai" data-price="49" data-category="beverages">
-    <div class="card__img">
-      <img src="images/masala-chai.jpg" alt="Masala Chai" />
-      <div class="card__tags">
-        <span class="tag tag--veg"><i class="fa-solid fa-leaf"></i> Veg</span>
-      </div>
-    </div>
-    <div class="card__body">
-      <h3 class="card__title">Masala Chai</h3>
-      <p class="card__desc">Strong Assam tea brewed with milk, ginger, cardamom and warming spices</p>
-      <p class="card__price">₹49</p>
-      <button class="btn btn--add"><i class="fa-solid fa-plus"></i> Add to Cart</button>
-    </div>
-  </article>
-
-</div>
-
-      <p class="empty" id="emptyState" hidden>No dishes found. Try a different search.</p>
+      <p class="empty" id="emptyState" hidden>Nothing matched that search — try another dish name.</p>
     </section>
 
-    <!-- ========== MY ORDERS VIEW ========== -->
     <section id="ordersView" class="view">
       <div class="orders" id="ordersList">
-        <p class="empty">You haven't placed any orders yet.</p>
+        <p class="empty">No orders yet. Pick something from the menu to get started.</p>
       </div>
     </section>
-
   </main>
 
-  <!-- ========== FLOATING CART BUTTON ========== -->
   <button class="cart-fab" id="cartBtn" aria-label="Open cart">
     <i class="fa-solid fa-cart-shopping"></i>
     <span>Cart</span>
     <span class="cart-fab__count" id="cartCount" hidden>0</span>
   </button>
 
-  <!-- ========== CART DRAWER ========== -->
   <div class="overlay" id="overlay" hidden></div>
   <aside class="drawer" id="cartDrawer" aria-hidden="true">
     <div class="drawer__head">
-      <h2>Your Cart</h2>
+      <h2>Your Order</h2>
       <button class="drawer__close" id="closeCart" aria-label="Close cart"><i class="fa-solid fa-xmark"></i></button>
     </div>
 
     <div class="drawer__items" id="cartItems">
-      <p class="empty">Your cart is empty.</p>
+      <p class="empty">Your bag is empty.</p>
     </div>
 
     <div class="drawer__foot">
       <div class="drawer__total">
-        <span>Total</span>
+        <span>Item Total</span>
         <strong id="cartTotal">₹0</strong>
       </div>
-      <button class="btn btn--add" id="placeOrder">Place Order</button>
+      <button class="btn btn--add" id="placeOrder">Confirm Order</button>
     </div>
   </aside>
 
